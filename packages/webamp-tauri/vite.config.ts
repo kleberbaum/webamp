@@ -42,6 +42,8 @@ export default defineConfig(async () => ({
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, "windows/main/index.html"),
+        equalizer: path.resolve(__dirname, "windows/equalizer/index.html"),
+        playlist: path.resolve(__dirname, "windows/playlist/index.html"),
       },
     },
   },

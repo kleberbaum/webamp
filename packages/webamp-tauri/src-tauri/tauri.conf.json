@@ -16,7 +16,7 @@
         "title": "Webamp",
         "url": "main/index.html",
         "width": 275,
-        "height": 580,
+        "height": 116,
         "resizable": true,
         "decorations": false,
         "transparent": true,
@@ -24,6 +24,36 @@
         "alwaysOnTop": false,
         "fullscreen": false,
         "center": true
+      },
+      {
+        "label": "equalizer",
+        "title": "Webamp · Equalizer",
+        "url": "equalizer/index.html",
+        "width": 275,
+        "height": 116,
+        "x": 100,
+        "y": 250,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": false,
+        "fullscreen": false
+      },
+      {
+        "label": "playlist",
+        "title": "Webamp · Playlist",
+        "url": "playlist/index.html",
+        "width": 275,
+        "height": 232,
+        "x": 100,
+        "y": 380,
+        "resizable": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": false,
+        "fullscreen": false
       }
     ],
     "security": {
