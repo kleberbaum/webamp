@@ -50,6 +50,14 @@
     "webamp-modern#build": {
       "outputs": ["build/**"]
     },
+    "webamp-tauri#build": {
+      "dependsOn": ["ani-cursor#build", "winamp-eqf#build"],
+      "outputs": ["dist/**"]
+    },
+    "webamp-tauri#tauri:build": {
+      "dependsOn": ["webamp-tauri#build"],
+      "outputs": ["src-tauri/target/release/bundle/**"]
+    },
     "webamp-modern#test": {
       "outputs": []
     },
