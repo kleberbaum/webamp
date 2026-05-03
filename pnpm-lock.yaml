@@ -663,6 +663,12 @@ importers:
       '@tauri-apps/api':
         specifier: ^2.1.1
         version: 2.11.0
+      jszip:
+        specifier: ^3.10.1
+        version: 3.10.1
+      music-metadata:
+        specifier: ^11.6.0
+        version: 11.6.0
       react:
         specifier: ^19.1.0
         version: 19.1.0

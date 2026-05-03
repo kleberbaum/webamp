@@ -40,6 +40,16 @@ async function bootstrap() {
   const webamp = new WebampLazy({
     initialTracks: INITIAL_TRACKS,
     initialSkin: { url: SKIN_URL },
+    // Webamp pulls these heavy deps lazily on first use so the demo
+    // page stays small. They're not optional: skin loading dies with
+    // "Webamp has not been configured to support custom skins" if
+    // requireJSZip is missing, and track metadata reads need
+    // music-metadata. The webamp workspace package declares both, so
+    // the dynamic imports resolve through the monorepo's hoisted
+    // node_modules.
+    requireJSZip: () =>
+      import("jszip/dist/jszip").then((m) => m.default ?? m),
+    requireMusicMetadata: () => import("music-metadata"),
     // Inject our IPC bridge as a Redux middleware. Webamp's emitter +
     // mediaMiddleware run *before* this in the chain (per store.ts),
     // which is what we want — by the time bridgeMiddleware sees an
