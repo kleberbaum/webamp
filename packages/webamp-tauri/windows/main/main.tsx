@@ -1,18 +1,26 @@
-// Phase 1 entry point: mounts the existing in-browser Webamp shell inside a
-// single transparent Tauri window. Webamp keeps managing its own draggable
-// sub-windows for now; we'll split them across OS windows in Phase 2.
+// Phase 2 entry point for the *main* OS window: the canonical Webamp
+// runtime. It owns the Redux store, the audio engine, and the network of
+// IPC handlers that keep the equalizer / playlist satellites in sync.
 //
-// We import directly from the workspace `webamp` package's source so Vite
-// applies the same plugin pipeline Webamp's own demo uses.
+// The Webamp UI itself still renders MainWindow + EqualizerWindow +
+// PlaylistWindow into this window (just like in the browser) until the
+// satellite renderers come online in a follow-up commit. That keeps the
+// app usable at every step of the migration: as soon as a satellite is
+// rendering its component for real, we can hide the in-page version
+// from this window's `<App />` without changing audio behavior.
+
 import WebampLazy from "webamp-src/js/webampLazy";
+import {
+  bridgeMiddleware,
+  installSatelliteActionListener,
+  installSnapshotResponder,
+} from "../../shared/main-bridge";
 
 const SKIN_URL = new URL(
   "../../../webamp/demo/skins/base-2.91.wsz",
   import.meta.url,
 ).href;
 
-// Minimal track list for proof-of-life — uses the public sample bundled
-// with Webamp's demo so we don't pull in any new audio assets.
 const INITIAL_TRACKS = [
   {
     metaData: { artist: "DJ Mike Llama", title: "Llama Whippin' Intro" },
@@ -32,8 +40,12 @@ async function bootstrap() {
   const webamp = new WebampLazy({
     initialTracks: INITIAL_TRACKS,
     initialSkin: { url: SKIN_URL },
-    // Webamp's "zIndex" defaults are written for embedding inside a host
-    // page; we run as the only thing on screen so it doesn't matter.
+    // Inject our IPC bridge as a Redux middleware. Webamp's emitter +
+    // mediaMiddleware run *before* this in the chain (per store.ts),
+    // which is what we want — by the time bridgeMiddleware sees an
+    // action, the canonical media side-effects have already been
+    // dispatched, so satellites observe the post-effect view.
+    __customMiddlewares: [bridgeMiddleware],
   });
 
   const root = document.getElementById("app");
@@ -41,11 +53,16 @@ async function bootstrap() {
 
   await webamp.renderWhenReady(root);
 
-  // Park a reference for the devtools console, mirrors what the upstream
-  // demo does. Helpful when debugging WebKitGTK Web Audio quirks.
+  // Now that Webamp is mounted (and its store exists), wire up the
+  // satellite-facing handlers. The store is intentionally typed as
+  // any/never on these calls; the IPC layer treats actions as opaque
+  // JSON.
+  await installSnapshotResponder(webamp.store);
+  await installSatelliteActionListener(webamp.store);
+
   (window as unknown as { __webamp: unknown }).__webamp = webamp;
 }
 
 bootstrap().catch((err) => {
-  console.error("[webamp-tauri] bootstrap failed", err);
+  console.error("[webamp-tauri] main bootstrap failed", err);
 });

@@ -11,8 +11,14 @@
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
+    "allowJs": true,
+    "checkJs": false,
     "noEmit": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "webamp-src/*": ["../webamp/*"]
+    }
   },
   "include": ["windows/**/*", "shared/**/*"]
 }
