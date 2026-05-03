@@ -9,25 +9,36 @@
         padding: 0;
         background: transparent;
         overflow: hidden;
-        font-family: monospace;
-        color: #00ff66;
       }
-      #placeholder {
+      #root {
+        width: 100vw;
+        height: 100vh;
+      }
+      #playlist-window {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+      }
+      #boot-placeholder {
         display: flex;
         align-items: center;
         justify-content: center;
         width: 100vw;
         height: 100vh;
         background: rgba(0, 0, 0, 0.85);
-        border: 1px solid #00ff66;
-        box-sizing: border-box;
+        color: #00ff66;
+        font-family: monospace;
         font-size: 11px;
         letter-spacing: 1px;
+        border: 1px solid #00ff66;
+        box-sizing: border-box;
       }
     </style>
   </head>
   <body>
-    <div id="placeholder">PLAYLIST · placeholder · phase 3</div>
+    <div id="root">
+      <div id="boot-placeholder">PLAYLIST · waiting for state snapshot…</div>
+    </div>
     <script type="module" src="./playlist.tsx"></script>
   </body>
 </html>

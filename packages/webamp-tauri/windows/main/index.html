@@ -25,6 +25,25 @@
         inset: 0;
         pointer-events: none;
       }
+      /* The equalizer and playlist windows live in their own OS windows
+         (see tauri.conf.json). The Webamp <App /> still renders them
+         into this DOM because state says they're "open", and we want
+         to keep that state truthy so the satellite mirrors render
+         them. We just hide the duplicates on this canvas. */
+      #equalizer-window,
+      #playlist-window,
+      #milkdrop-window {
+        display: none !important;
+      }
+      /* Pin the main player to the top-left of this OS window. Webamp's
+         WindowManager normally lays it out with absolute coords inside
+         a desktop-sized container; here the OS window is sized to the
+         player's bitmap, so positioning needs to be inert. */
+      #main-window {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+      }
     </style>
   </head>
   <body>

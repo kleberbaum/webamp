@@ -9,25 +9,42 @@
         padding: 0;
         background: transparent;
         overflow: hidden;
-        font-family: monospace;
-        color: #00ff66;
       }
-      #placeholder {
+      #root {
+        width: 100vw;
+        height: 100vh;
+      }
+      /* WindowManager normally absolute-positions every Webamp window
+         inside one big viewport. We're rendering EqualizerWindow as the
+         only thing in this OS window, so override the positioning so it
+         sits flush with the OS-window edges. */
+      #equalizer-window {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+      }
+      /* Pre-hydration placeholder, replaced by React once the mirror
+         store has received its first snapshot. */
+      #boot-placeholder {
         display: flex;
         align-items: center;
         justify-content: center;
         width: 100vw;
         height: 100vh;
         background: rgba(0, 0, 0, 0.85);
-        border: 1px solid #00ff66;
-        box-sizing: border-box;
+        color: #00ff66;
+        font-family: monospace;
         font-size: 11px;
         letter-spacing: 1px;
+        border: 1px solid #00ff66;
+        box-sizing: border-box;
       }
     </style>
   </head>
   <body>
-    <div id="placeholder">EQ · placeholder · phase 3</div>
+    <div id="root">
+      <div id="boot-placeholder">EQ · waiting for state snapshot…</div>
+    </div>
     <script type="module" src="./equalizer.tsx"></script>
   </body>
 </html>
